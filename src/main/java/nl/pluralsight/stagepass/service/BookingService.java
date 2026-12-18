@@ -33,7 +33,7 @@ public class BookingService {
     }
 
     public List<Booking> getBookingsByConcert(Long concertId) {
-        return bookingRepository.findAll();
+        return bookingRepository.findByConcertId(concertId);
     }
 
     @Transactional
@@ -42,7 +42,7 @@ public class BookingService {
                 .orElseThrow(() -> new RuntimeException("Concert not found"));
 
         // Compute total price
-        booking.setTotalPrice(BigDecimal.ZERO);
+        booking.setTotalPrice(concert.getTicketPrice().multiply(new BigDecimal(booking.getNumberOfTickets())));
 
         concert.setAvailableSeats(concert.getAvailableSeats() - booking.getNumberOfTickets());
 
