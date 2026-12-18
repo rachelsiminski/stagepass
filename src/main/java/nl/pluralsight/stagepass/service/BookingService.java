@@ -44,6 +44,8 @@ public class BookingService {
         // Compute total price
         booking.setTotalPrice(BigDecimal.ZERO);
 
+        concert.setAvailableSeats(concert.getAvailableSeats() - booking.getNumberOfTickets());
+
         // Set booking date and concert reference
         booking.setBookingDate(LocalDate.now());
         booking.setConcert(concert);
