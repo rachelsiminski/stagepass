@@ -41,16 +41,20 @@ public class BookingService {
         Concert concert = concertRepository.findById(booking.getConcert().getId())
                 .orElseThrow(() -> new RuntimeException("Concert not found"));
 
-        // Compute total price
-        booking.setTotalPrice(concert.getTicketPrice().multiply(new BigDecimal(booking.getNumberOfTickets())));
+        if (concert.getAvailableSeats() >= booking.getNumberOfTickets()) {
+            // Compute total price
+            booking.setTotalPrice(concert.getTicketPrice().multiply(new BigDecimal(booking.getNumberOfTickets())));
 
-        concert.setAvailableSeats(concert.getAvailableSeats() - booking.getNumberOfTickets());
+            concert.setAvailableSeats(concert.getAvailableSeats() - booking.getNumberOfTickets());
 
-        // Set booking date and concert reference
-        booking.setBookingDate(LocalDate.now());
-        booking.setConcert(concert);
+            // Set booking date and concert reference
+            booking.setBookingDate(LocalDate.now());
+            booking.setConcert(concert);
 
-        return bookingRepository.save(booking);
+            return bookingRepository.save(booking);
+        } else {
+            throw new InsufficientSeatsException("Unfortunately, there are only " + concert.getAvailableSeats() + "tickets available.");
+        }
     }
 
     public boolean cancelBooking(Long id) {
