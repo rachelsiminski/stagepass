@@ -46,6 +46,17 @@ public class ConcertController {
         }
     }
 
+    @GetMapping("/upcoming")
+    public ResponseEntity<List<Concert>> getUpcomingConcerts() {
+        List<Concert> concerts = concertService.getUpcomingConcerts();
+
+        if (concerts.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        } else {
+            return ResponseEntity.ok(concerts);
+        }
+    }
+
     @PostMapping
     public ResponseEntity<Concert> createConcert(@RequestBody Concert concert) {
         Concert created = concertService.createConcert(concert);
