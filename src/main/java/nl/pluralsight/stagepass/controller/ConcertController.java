@@ -1,10 +1,9 @@
 package nl.pluralsight.stagepass.controller;
 
-import jakarta.validation.Valid;
 import nl.pluralsight.stagepass.model.Concert;
+import nl.pluralsight.stagepass.model.ConcertSummary;
 import nl.pluralsight.stagepass.service.BookingService;
 import nl.pluralsight.stagepass.service.ConcertService;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -54,6 +53,17 @@ public class ConcertController {
             return ResponseEntity.notFound().build();
         } else {
             return ResponseEntity.ok(concerts);
+        }
+    }
+
+    @GetMapping("/{id}/summary")
+    public ResponseEntity<ConcertSummary> getConcertSummary(@PathVariable Long id) {
+        ConcertSummary concertSummary = concertService.getConcertSummary(id);
+
+        if (concertSummary == null) {
+            return ResponseEntity.notFound().build();
+        } else {
+            return ResponseEntity.ok(concertSummary);
         }
     }
 

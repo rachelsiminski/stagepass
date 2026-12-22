@@ -1,9 +1,13 @@
 package nl.pluralsight.stagepass.service;
 
+import nl.pluralsight.stagepass.model.Booking;
 import nl.pluralsight.stagepass.model.Concert;
+import nl.pluralsight.stagepass.model.ConcertSummary;
+import nl.pluralsight.stagepass.repository.BookingRepository;
 import nl.pluralsight.stagepass.repository.ConcertRepository;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -12,9 +16,11 @@ import java.util.Optional;
 public class ConcertService {
 
     private final ConcertRepository concertRepository;
+    private final BookingRepository bookingRepository;
 
-    public ConcertService(ConcertRepository concertRepository) {
+    public ConcertService(ConcertRepository concertRepository, BookingRepository bookingRepository) {
         this.concertRepository = concertRepository;
+        this.bookingRepository = bookingRepository;
     }
 
     public List<Concert> getAllConcerts() {
@@ -31,6 +37,29 @@ public class ConcertService {
 
     public List<Concert> getUpcomingConcerts() {
         return concertRepository.findByDateAfterOrderByDateAsc(LocalDate.now());
+    }
+
+    public ConcertSummary getConcertSummary(Long concertId) {
+        Concert concert = concertRepository.findById(concertId).orElse(null);
+
+        if (concert == null) {
+            return null;
+        }
+
+        List<Booking> bookings = bookingRepository.findByConcertId(concertId);
+        long seatsBooked = 0;
+        BigDecimal totalRevenue = BigDecimal.ZERO;
+
+        for (Booking booking : bookings) {
+            seatsBooked += booking.getNumberOfTickets();
+            totalRevenue = totalRevenue.add(booking.getTotalPrice());
+        }
+
+        long totalSeats = concert.getTotalSeats();
+        long availableSeats = totalSeats - seatsBooked;
+
+        return new ConcertSummary(concert.getId(), concert.getTitle(), totalSeats,
+                seatsBooked, availableSeats, totalRevenue);
     }
 
     public Concert createConcert(Concert concert) {

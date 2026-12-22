@@ -2,7 +2,7 @@ package nl.pluralsight.stagepass.model;
 
 import java.math.BigDecimal;
 
-public class ConcertsSummary {
+public class ConcertSummary {
     private Long concertId;
     private String concertTitle;
     private Long totalSeats;
@@ -10,7 +10,7 @@ public class ConcertsSummary {
     private Long availableSeats;
     private BigDecimal totalRevenue;
 
-    public ConcertsSummary(Long concertId, String concertTitle, Long totalSeats, Long seatsBooked, Long availableSeats, BigDecimal totalRevenue) {
+    public ConcertSummary(Long concertId, String concertTitle, Long totalSeats, Long seatsBooked, Long availableSeats, BigDecimal totalRevenue) {
         this.concertId = concertId;
         this.concertTitle = concertTitle;
         this.totalSeats = totalSeats;
