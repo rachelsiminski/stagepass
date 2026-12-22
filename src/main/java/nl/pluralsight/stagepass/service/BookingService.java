@@ -53,7 +53,7 @@ public class BookingService {
 
             return bookingRepository.save(booking);
         } else {
-            throw new InsufficientSeatsException("Unfortunately, there are only " + concert.getAvailableSeats() + "tickets available.");
+            throw new InsufficientSeatsException("Unfortunately, there are only " + concert.getAvailableSeats() + " tickets available.");
         }
     }
 
